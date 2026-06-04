@@ -1,0 +1,151 @@
+package Queue;
+import java.util.Scanner;
+class Order {
+    String nama;
+    String item;
+    int price;
+    int qty;
+    Order(String n, String i, int p, int q) {
+        nama = n;
+        item = i;
+        price = p;
+        qty = q;
+    }
+    String getNama() {
+        return nama;
+    }
+    String getItem() {
+        return item;
+    }
+    int getPrice() {
+        return price;
+    }
+    int getQty() {
+        return qty;
+    }
+}
+class Node {
+    Order order;
+    Node next;
+    Node(Order order) {
+        this.order = order;
+        this.next = null;
+    }
+}
+class Queue {
+    Node front, rear;
+    int total;
+    Queue() {
+        front = rear = null;
+    }
+    void enqueue(Node orderNode) {
+        if (rear == null) {
+            front = rear = orderNode;
+        } else {
+            rear.next = orderNode;
+            rear = orderNode;
+        }
+        total = total + (orderNode.order.price * orderNode.order.qty);
+        System.out.println("Barang berhasil ditambahkan ke antrian.");
+    }
+    Node dequeue() {
+        Node t = front;
+        if (t == null) {
+            System.out.println("Antrian kosong!");
+            return null;
+        }
+        if (t.next == null) {
+            front = rear = null;
+        } else {
+            front = front.next;
+            t.next = null;
+        }
+        System.out.println(t.order.item + " out...");
+        return t;
+    }
+    void view() {
+        if (front == null) {
+            System.out.println("Antrian kosong!");
+            return;
+        }
+        System.out.println("\nOrder Queue");
+        for (Node t = front; t != null; t = t.next) {
+            System.out.print("[" + t.order.nama + ", ");
+            System.out.print(t.order.item + ", ");
+            System.out.print(t.order.price + ", ");
+            System.out.println(t.order.qty + "]");
+        }
+        System.out.println("Total Transaksi : Rp" + total);
+        System.out.println();
+    }
+}
+public class pqueue {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Queue queue = new Queue();
+        int choice = 0;
+        do {
+            System.out.println("\n=== APP ORDER QUEUE ===");
+            System.out.println("1. Order");
+            System.out.println("2. Process");
+            System.out.println("3. View");
+            System.out.println("4. Exit");
+            System.out.print("Choice = ");
+            choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.print("Nama Pembeli : ");
+                    String pembeli = sc.next();
+                    String yorn = "";
+                    do {
+                        System.out.println("\nList Item");
+                        System.out.println("1. Lipstik = 150000 ");
+                        System.out.println("2. Cushion = 250000");
+                        System.out.println("3. Blush On = 200000");
+                        System.out.print("Choice = ");
+                        int choice2 = sc.nextInt();
+                        String item = "";
+                        int prc = 0;
+                        if (choice2 == 1) {
+                            item = "Lipstik";
+                            prc = 150000;
+                        } else if (choice2 == 2) {
+                            item = "Cushion";
+                            prc = 250000;
+                        } else if (choice2 == 3) {
+                            item = "Blush On";
+                            prc = 200000;
+                        } else {
+                            System.out.println("Pilihan tidak tersedia!");
+                            continue;
+                        }
+                        System.out.print("Quantity : ");
+                        while (!sc.hasNextInt()) {
+                            System.out.print("Masukkan angka! Quantity : ");
+                            sc.next();
+                        }
+                        int qty = sc.nextInt();
+                        Order order = new Order(pembeli, item, prc, qty);
+                        Node node = new Node(order);
+                        queue.enqueue(node);
+                        System.out.print("Tambah barang lagi? (y/n) : ");
+                        yorn = sc.next();
+                    } while (yorn.equalsIgnoreCase("y"));
+                    break;
+                case 2:
+                    System.out.println("Memproses antrian...");
+                    queue.dequeue();
+                    break;
+                case 3:
+                    queue.view();
+                    break;
+                case 4:
+                    System.out.println("Terima kasih...");
+                    break;
+                default:
+                    System.out.println("Pilihan tidak tersedia!");
+            }
+        } while (choice != 4);
+        sc.close();
+    }
+}
